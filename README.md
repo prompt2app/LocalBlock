@@ -13,6 +13,16 @@
 
 > 起因：BlockSite 这类插件每次都要连它的服务器，网络不好时设置页加载不出来，规则也可能失效。LocalBlock 把一切都放在浏览器本地。
 
+## 截图
+
+| 拦截规则 | 编辑规则 |
+| --- | --- |
+| ![拦截规则](screenshots/rules.png) | ![编辑规则](screenshots/edit.png) |
+| **拦截页面** | **每日限制** |
+| ![拦截页面](screenshots/blocked.png) | ![每日限制](screenshots/limits.png) |
+| **统计信息** | |
+| ![统计信息](screenshots/stats.png) | |
+
 ## 功能
 
 - **拦截规则**：按目的整理要拦截的网站，每条规则有自己的时间表（始终 / 指定星期 + 时间段，支持跨夜）
@@ -64,6 +74,7 @@ popup.*         工具栏弹窗
 blocked.*       拦截页
 styles.css      设置页/弹窗样式
 icons/          图标
+screenshots/    README 截图（不打进下载包）
 ```
 
 ## English
@@ -78,6 +89,8 @@ icons/          图标
 - Local statistics: blocked attempts and time spent per site
 - Password protection for settings
 - Custom block page, JSON backup / restore
+
+![Screenshot](screenshots/rules.png)
 
 **Install**: open `chrome://extensions`, enable *Developer mode*, click *Load unpacked*, and select this folder.
 
