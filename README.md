@@ -11,7 +11,7 @@
 
 一个**完全本地运行**的 Chrome 网站拦截插件。不需要账号、不连接任何服务器、不上传任何数据——打开即用，断网也照样拦截。
 
-> 起因：BlockSite 这类插件每次都要连它的服务器，网络不好时设置页加载不出来，规则也可能失效。LocalBlock 把一切都放在浏览器本地。
+> **为什么做这个**：BlockSite 每次都要连它的服务器，导致访问某些网站变慢，网络不好时设置页也加载不出来；密码保护、自定义拦截页这些功能还要付费。所以自己写了一个完全本地的：拦截由浏览器内核直接完成，不经过任何服务器，打开网页不会变慢，所有功能免费。
 
 ## 截图
 
@@ -79,7 +79,7 @@ screenshots/    README 截图（不打进下载包）
 
 ## English
 
-**LocalBlock** is a 100% offline, privacy-first website blocker for Chrome / Edge / Brave — a lightweight **BlockSite alternative** with no account, no server, and no tracking. Everything lives in `chrome.storage.local`, and blocking is done natively by Manifest V3 `declarativeNetRequest`, so it keeps working even without network.
+**LocalBlock** is a 100% offline, privacy-first website blocker for Chrome / Edge / Brave — a lightweight **BlockSite alternative** with no account, no server, and no tracking. BlockSite talks to its servers all the time, which slows down some sites, and charges for features like password protection and custom block pages; LocalBlock does all of it locally and for free. Everything lives in `chrome.storage.local`, and blocking is done natively by Manifest V3 `declarativeNetRequest`, so it keeps working even without network.
 
 **Features**
 
