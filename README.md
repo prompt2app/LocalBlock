@@ -1,5 +1,14 @@
 # LocalBlock 本地拦截
 
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](https://developer.chrome.com/docs/extensions/mv3/)
+[![Offline](https://img.shields.io/badge/100%25-Offline-16a34a)](#原理)
+[![No Tracking](https://img.shields.io/badge/No-Tracking-e53935)](#权限说明)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+中文 | [English](#english)
+
+**关键词**：网站拦截插件、Chrome 拦截网站、屏蔽网站、BlockSite 替代、专注模式、番茄钟、防沉迷、上网时长限制、离线、隐私
+
 一个**完全本地运行**的 Chrome 网站拦截插件。不需要账号、不连接任何服务器、不上传任何数据——打开即用，断网也照样拦截。
 
 > 起因：BlockSite 这类插件每次都要连它的服务器，网络不好时设置页加载不出来，规则也可能失效。LocalBlock 把一切都放在浏览器本地。
@@ -56,6 +65,21 @@ blocked.*       拦截页
 styles.css      设置页/弹窗样式
 icons/          图标
 ```
+
+## English
+
+**LocalBlock** is a 100% offline, privacy-first website blocker for Chrome / Edge / Brave — a lightweight **BlockSite alternative** with no account, no server, and no tracking. Everything lives in `chrome.storage.local`, and blocking is done natively by Manifest V3 `declarativeNetRequest`, so it keeps working even without network.
+
+**Features**
+
+- Block lists with per-rule schedules (days of week + time range, overnight supported); domains (incl. subdomains), paths like `youtube.com/shorts`, or URL keywords
+- Daily time limits per site (auto-block when used up, resets at midnight)
+- Focus timer (Pomodoro) that enforces all rules regardless of schedule
+- Local statistics: blocked attempts and time spent per site
+- Password protection for settings
+- Custom block page, JSON backup / restore
+
+**Install**: open `chrome://extensions`, enable *Developer mode*, click *Load unpacked*, and select this folder.
 
 ## License
 
