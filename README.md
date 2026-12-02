@@ -13,6 +13,10 @@
 
 > **为什么做这个**：BlockSite 每次都要连它的服务器，导致访问某些网站变慢，网络不好时设置页也加载不出来；密码保护、自定义拦截页这些功能还要付费。所以自己写了一个完全本地的：拦截由浏览器内核直接完成，不经过任何服务器，打开网页不会变慢，所有功能免费。
 
+> ✨ 本项目通过 **[Prompt2App](https://prompt2app.dev)** 在线生成：一句话描述想要的软件，AI 自动写出完整工程并打包。想要类似的软件？[一句话生成一个 →](https://prompt2app.dev/create)
+> <br/>
+> Generated online with **[Prompt2App](https://prompt2app.dev)** — describe the app you want in one sentence and AI builds it.
+
 ## 截图
 
 | 拦截规则 | 编辑规则 |
