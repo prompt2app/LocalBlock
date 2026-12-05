@@ -1,4 +1,5 @@
 // 公共逻辑：存储结构、规则解析、时间表判断。所有数据只存在 chrome.storage.local。
+import { t, list, LEGACY_DEFAULT_TITLE, LEGACY_DEFAULT_MSG } from './i18n.js';
 
 export const DEFAULTS = {
   rules: [],   // {id, name, enabled, sites: [], schedule: {mode:'always'|'custom', days:[0-6], start:'09:00', end:'18:00'}}
@@ -6,8 +7,9 @@ export const DEFAULTS = {
   focus: { endAt: 0, startedAt: 0, minutes: 25, sites: [] },
   settings: {
     passwordHash: '',
-    blockTitle: '这个网站已被拦截',
-    blockMessage: '先把手头的事做完，再回来也不迟。',
+    language: 'auto',   // 'auto' 跟随浏览器 | 'zh' | 'en' | 'ja'
+    blockTitle: '',     // 空 = 用当前语言的默认标题
+    blockMessage: null, // null = 用当前语言的默认提示语（'' 表示不显示提示语）
     showQuote: true
   },
   stats: {}    // { 'YYYY-MM-DD': { blocked: {host: n}, usage: {host: seconds} } }
@@ -79,7 +81,7 @@ export function entryMatches(e, url) {
 
 export function entryLabel(e) {
   if (!e) return '';
-  if (e.type === 'keyword') return `关键词「${e.value}」`;
+  if (e.type === 'keyword') return t('entry.keyword', { v: e.value });
   if (e.type === 'path') return e.value + e.path;
   return e.value;
 }
@@ -103,13 +105,14 @@ export function ruleActiveNow(rule, now = new Date()) {
 
 export function scheduleText(rule) {
   const sc = rule.schedule;
-  if (!sc || sc.mode !== 'custom') return '始终生效';
-  const names = ['日', '一', '二', '三', '四', '五', '六'];
+  if (!sc || sc.mode !== 'custom') return t('rules.always');
+  const names = list('days');
   const days = (sc.days || []).slice().sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7));
-  let d = days.length === 7 ? '每天' : days.length ? '周' + days.map(i => names[i]).join('、') : '未选日期';
-  if (days.length === 5 && [1, 2, 3, 4, 5].every(i => days.includes(i))) d = '工作日';
-  if (days.length === 2 && days.includes(0) && days.includes(6)) d = '周末';
-  const range = sc.start === sc.end ? '全天' : `${sc.start}–${sc.end}`;
+  let d = days.length === 7 ? t('sched.everyday')
+    : days.length ? t('sched.daysPrefix') + days.map(i => names[i]).join(t('sched.daySep')) : t('sched.noDays');
+  if (days.length === 5 && [1, 2, 3, 4, 5].every(i => days.includes(i))) d = t('sched.weekdays');
+  if (days.length === 2 && days.includes(0) && days.includes(6)) d = t('sched.weekend');
+  const range = sc.start === sc.end ? t('sched.allDay') : `${sc.start}–${sc.end}`;
   return `${d} ${range}`;
 }
 
@@ -142,7 +145,7 @@ export function computeBlocks(state, now = new Date()) {
   if (inFocus) {
     for (const site of state.focus.sites || []) {
       const e = parseEntry(site);
-      if (e) list.push({ entry: e, kind: 'focus', name: '专注模式' });
+      if (e) list.push({ entry: e, kind: 'focus', name: t('rules.focusName') });
     }
   }
   const today = dayKey(now);
@@ -168,9 +171,9 @@ export async function sha256(text) {
 
 export function fmtDuration(sec) {
   sec = Math.round(sec || 0);
-  if (sec < 60) return sec > 0 ? '不到 1 分钟' : '0 分钟';
+  if (sec < 60) return sec > 0 ? t('dur.lt1') : t('dur.zero');
   const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
-  return h ? `${h} 小时 ${m} 分` : `${m} 分钟`;
+  return h ? t('dur.hm', { h, m }) : t('dur.m', { m });
 }
 
 export function fmtClock(ms) {
@@ -182,4 +185,14 @@ export function fmtClock(ms) {
 
 export function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// 拦截页标题 / 提示语：没改过（或还是旧版中文默认）时用当前语言的默认文字
+export function blockTitleOf(settings) {
+  const v = settings?.blockTitle;
+  return !v || v === LEGACY_DEFAULT_TITLE ? t('blocked.defaultTitle') : v;
+}
+export function blockMessageOf(settings) {
+  const v = settings?.blockMessage;
+  return v == null || v === LEGACY_DEFAULT_MSG ? t('blocked.defaultMsg') : v;
 }

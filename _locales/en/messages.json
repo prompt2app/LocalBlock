@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "LocalBlock – Offline Website Blocker"
+  },
+  "extDescription": {
+    "message": "Website blocker that runs fully on your device: rules, schedules, daily limits, focus timer, stats. No servers, no account."
+  },
+  "actionTitle": {
+    "message": "LocalBlock"
+  }
+}

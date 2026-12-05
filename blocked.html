@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-title="blocked.pageTitle">
 <head>
   <meta charset="UTF-8">
   <title>已拦截 - LocalBlock</title>
@@ -9,18 +9,18 @@
 <body>
   <main class="card">
     <img class="logo" src="icons/icon128.png" alt="">
-    <h1 id="title">这个网站已被拦截</h1>
+    <h1 id="title"></h1>
     <p class="site" id="site"></p>
     <p class="reason" id="reason"></p>
     <p class="msg" id="msg"></p>
     <blockquote id="quote" hidden></blockquote>
     <div class="actions">
-      <button id="newTab" class="primary">打开新标签页</button>
-      <button id="closeTab">关闭此标签页</button>
-      <a id="goOn" class="ghost" hidden>规则已结束，继续访问 →</a>
+      <button id="newTab" class="primary" data-i18n="blocked.newTab">打开新标签页</button>
+      <button id="closeTab" data-i18n="blocked.closeTab">关闭此标签页</button>
+      <a id="goOn" class="ghost" hidden data-i18n="blocked.goOn">规则已结束，继续访问 →</a>
     </div>
   </main>
-  <footer>LocalBlock · 完全本地运行，不联网</footer>
+  <footer data-i18n="app.footer">LocalBlock · 完全本地运行，不联网</footer>
   <script type="module" src="blocked.js"></script>
 </body>
 </html>

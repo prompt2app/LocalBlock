@@ -106,3 +106,10 @@ button { font-family: inherit; }
 .err { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
 .ok { color: var(--green); font-size: 13px; min-height: 18px; margin-top: 8px; }
 .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 10px 18px; border-radius: 10px; z-index: 30; font-size: 14px; }
+
+/* 语言切换（侧栏底部） */
+.side .lang { margin-top: auto; display: flex; align-items: center; gap: 8px; padding: 0 8px 12px; font-size: 13px; color: var(--muted); }
+.side .lang select { flex: 1; min-width: 0; padding: 6px 8px; font-size: 13px; }
+.side .lang + .foot { margin-top: 0; }
+/* 日文界面优先用日文字体，避免汉字显示成中文字形 */
+html[lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif; }

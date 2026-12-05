@@ -1,19 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "LocalBlock 本地拦截",
+  "name": "__MSG_extName__",
   "short_name": "LocalBlock",
-  "version": "1.0.0",
-  "description": "完全本地运行的网站拦截插件：拦截规则、时间表、每日限额、专注计时、统计、密码保护。不联网、不登录、不上传任何数据。",
+  "version": "1.1.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": ["declarativeNetRequest", "storage", "alarms", "tabs", "idle", "notifications"],
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js", "type": "module" },
   "action": {
     "default_popup": "popup.html",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
   },
   "options_page": "options.html",
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "web_accessible_resources": [
-    { "resources": ["blocked.html", "blocked.js", "blocked.css", "common.js", "icons/icon128.png"], "matches": ["<all_urls>"] }
+    { "resources": ["blocked.html", "blocked.js", "blocked.css", "common.js", "i18n.js", "icons/icon128.png"], "matches": ["<all_urls>"] }
   ]
 }

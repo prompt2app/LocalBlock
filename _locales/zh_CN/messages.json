@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "LocalBlock 本地拦截"
+  },
+  "extDescription": {
+    "message": "完全本地运行的网站拦截插件：拦截规则、时间表、每日限额、专注计时、统计、密码保护。不联网、不登录、不上传任何数据。"
+  },
+  "actionTitle": {
+    "message": "LocalBlock"
+  }
+}

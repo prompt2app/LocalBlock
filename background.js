@@ -4,6 +4,7 @@ import {
   getState, computeBlocks, entryRegex, entryMatches, findBlock,
   dayKey, hostOf, limitUsedSeconds, parseEntry, focusActive
 } from './common.js';
+import { t, initLang } from './i18n.js';
 
 const BLOCK_PAGE = chrome.runtime.getURL('blocked.html');
 const KEEP_DAYS = 60;
@@ -115,7 +116,7 @@ function pruneStats(stats) {
 }
 
 async function recordBlocked(url) {
-  const host = hostOf(url) || '未知';
+  const host = hostOf(url) || '?';
   const state = await getState(['stats']);
   const day = dayKey();
   const d = (state.stats[day] ||= { blocked: {}, usage: {} });
@@ -139,9 +140,10 @@ chrome.alarms.onAlarm.addListener(async (a) => {
   if (a.name === 'tick') { await retrack(); await apply(); }
   if (a.name === 'focusEnd') {
     await apply();
+    await initLang();
     chrome.notifications.create('focusEnd', {
       type: 'basic', iconUrl: 'icons/icon128.png',
-      title: '专注时间结束', message: '干得好！休息一下吧。'
+      title: t('notify.focusEndTitle'), message: t('notify.focusEndMsg')
     });
   }
 });
