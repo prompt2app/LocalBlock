@@ -19,11 +19,11 @@
 
 | ブロックルール | ルールの編集 |
 | --- | --- |
-| ![ブロックルール](screenshots/rules.png) | ![ルールの編集](screenshots/edit.png) |
+| ![ブロックルール](screenshots/rules.ja.png) | ![ルールの編集](screenshots/edit.ja.png) |
 | **ブロックページ** | **1日の制限** |
-| ![ブロックページ](screenshots/blocked.png) | ![1日の制限](screenshots/limits.png) |
+| ![ブロックページ](screenshots/blocked.ja.png) | ![1日の制限](screenshots/limits.ja.png) |
 | **統計情報** | |
-| ![統計情報](screenshots/stats.png) | |
+| ![統計情報](screenshots/stats.ja.png) | |
 
 ## 機能
 

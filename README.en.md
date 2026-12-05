@@ -19,11 +19,11 @@ A Chrome website blocker that runs **entirely locally**. No account, no connecti
 
 | Block rules | Edit rules |
 | --- | --- |
-| ![Block rules](screenshots/rules.png) | ![Edit rules](screenshots/edit.png) |
+| ![Block rules](screenshots/rules.en.png) | ![Edit rules](screenshots/edit.en.png) |
 | **Block page** | **Daily limits** |
-| ![Block page](screenshots/blocked.png) | ![Daily limits](screenshots/limits.png) |
+| ![Block page](screenshots/blocked.en.png) | ![Daily limits](screenshots/limits.en.png) |
 | **Statistics** | |
-| ![Statistics](screenshots/stats.png) | |
+| ![Statistics](screenshots/stats.en.png) | |
 
 ## Features
 
