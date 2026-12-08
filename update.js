@@ -102,9 +102,13 @@ export function downloadUrl(info, lang) {
 
 // ---------- 下面用到 chrome.*，只在扩展里调用 ----------
 
+/** 从 Chrome 应用商店装的（manifest 里有商店加上的 update_url）由商店自动更新，不用提醒 */
+export const storeInstall = () => 'update_url' in chrome.runtime.getManifest();
+
 /** 取一次最新版本信息并存起来；任何错误都静默返回 null */
 export async function checkForUpdate(fetchImpl = globalThis.fetch) {
   try {
+    if (storeInstall()) return null;
     const o = await chrome.storage.local.get(UPDATE_KEYS.url);
     const url = (typeof o[UPDATE_KEYS.url] === 'string' && o[UPDATE_KEYS.url].trim()) || LATEST_URL;
     const ctl = new AbortController();
@@ -125,11 +129,13 @@ export async function checkForUpdate(fetchImpl = globalThis.fetch) {
 
 /** 每天一次的定时检查（已存在就不重建，避免一直往后推） */
 export async function ensureUpdateAlarm() {
+  if (storeInstall()) return;
   const a = await chrome.alarms.get(UPDATE_ALARM);
   if (!a) chrome.alarms.create(UPDATE_ALARM, { delayInMinutes: 24 * 60, periodInMinutes: 24 * 60 });
 }
 
 export async function getPendingUpdate() {
+  if (storeInstall()) return null;
   const st = await chrome.storage.local.get([UPDATE_KEYS.info, UPDATE_KEYS.skip]);
   return pendingUpdate(st[UPDATE_KEYS.info], st[UPDATE_KEYS.skip], chrome.runtime.getManifest().version);
 }

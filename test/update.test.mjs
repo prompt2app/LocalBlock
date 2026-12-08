@@ -88,9 +88,10 @@ test('pendingUpdate：新版、同版、跳过', () => {
   assert.equal(pendingUpdate(null, undefined, '1.1.0'), null);
 });
 
-function fakeChrome(initial = {}) {
+function fakeChrome(initial = {}, manifest = { version: '1.1.0' }) {
   const store = { ...initial };
   globalThis.chrome = {
+    runtime: { getManifest: () => manifest },
     storage: { local: {
       get: async (k) => Object.fromEntries([].concat(k).filter(x => x in store).map(x => [x, store[x]])),
       set: async (o) => { Object.assign(store, o); }
@@ -142,4 +143,11 @@ test('i18n：每种语言都有更新提醒的文案', () => {
     assert.ok(_MESSAGES[l]['update.title'].includes('{v}'));
     assert.ok(_MESSAGES[l]['update.howto'].includes('{ext}'));
   }
+});
+
+test('从应用商店装的（manifest 有 update_url）不检查、不提醒：商店会自动更新', async () => {
+  fakeChrome({}, { version: '1.1.0', update_url: 'https://clients2.google.com/service/update2/crx' });
+  let called = false;
+  assert.equal(await checkForUpdate(async () => { called = true; return { ok: true, json: async () => SAMPLE }; }), null);
+  assert.equal(called, false);
 });
