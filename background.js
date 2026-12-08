@@ -5,6 +5,7 @@ import {
   dayKey, hostOf, limitUsedSeconds, parseEntry, focusActive
 } from './common.js';
 import { t, initLang } from './i18n.js';
+import { UPDATE_ALARM, UPDATE_KEYS, checkForUpdate, ensureUpdateAlarm } from './update.js';
 
 const BLOCK_PAGE = chrome.runtime.getURL('blocked.html');
 const KEEP_DAYS = 60;
@@ -132,12 +133,14 @@ async function ensureTick() {
   if (!a) chrome.alarms.create('tick', { periodInMinutes: 1 });
 }
 
-chrome.runtime.onInstalled.addListener(() => { ensureTick(); apply(); });
-chrome.runtime.onStartup.addListener(() => { ensureTick(); apply(); });
+chrome.runtime.onInstalled.addListener(() => { ensureTick(); apply(); checkForUpdate(); });
+chrome.runtime.onStartup.addListener(() => { ensureTick(); apply(); checkForUpdate(); });
 ensureTick();
+ensureUpdateAlarm();
 
 chrome.alarms.onAlarm.addListener(async (a) => {
   if (a.name === 'tick') { await retrack(); await apply(); }
+  if (a.name === UPDATE_ALARM) await checkForUpdate();
   if (a.name === 'focusEnd') {
     await apply();
     await initLang();
@@ -151,6 +154,8 @@ chrome.alarms.onAlarm.addListener(async (a) => {
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local') return;
   if (changes.rules || changes.limits || changes.focus) apply();
+  // 调试：改了检查地址就立即检查一次
+  if (changes[UPDATE_KEYS.url]) checkForUpdate();
 });
 
 chrome.tabs.onActivated.addListener(() => retrack());

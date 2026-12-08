@@ -1,5 +1,6 @@
 import { getState, hostOf, uid, fmtClock, focusActive, parseEntry, escapeHtml } from './common.js';
 import { t, initLang, applyDom, allLangs } from './i18n.js';
+import { mountUpdateNotice } from './update-ui.js';
 
 await initLang();
 applyDom();
@@ -74,3 +75,4 @@ async function renderFocus() {
 document.getElementById('openOptions').onclick = () => chrome.runtime.openOptionsPage();
 renderSite();
 renderFocus();
+mountUpdateNotice(document.getElementById('updateNotice'));

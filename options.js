@@ -4,6 +4,8 @@ import {
   blockTitleOf, blockMessageOf
 } from './common.js';
 import { t, list, lang, setLang, detectLang, applyDom, LANGS, LANG_NAMES, ruleDisplayName } from './i18n.js';
+import { UPDATE_KEYS } from './update.js';
+import { mountUpdateNotice } from './update-ui.js';
 
 const view = document.getElementById('view');
 const modalRoot = document.getElementById('modalRoot');
@@ -382,6 +384,7 @@ function setupLang() {
     await save('settings');
     applyDom();
     setupLang();
+    renderUpdate();
     if (unlocked) render();
   };
 }
@@ -391,12 +394,15 @@ state = await getState();
 setLang(detectLang(state.settings.language));
 applyDom();
 setupLang();
+const renderUpdate = mountUpdateNotice(document.getElementById('updateNotice'));
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
+  // 新版本提醒的存储变化由提示条自己处理，不用重绘页面
+  if (Object.keys(changes).every(k => Object.values(UPDATE_KEYS).includes(k))) return;
   state = await getState();
   // 在别的设置页标签里改了语言：这里也跟着换
   const l = detectLang(state.settings.language);
-  if (changes.settings && l !== lang()) { setLang(l); applyDom(); setupLang(); }
+  if (changes.settings && l !== lang()) { setLang(l); applyDom(); setupLang(); renderUpdate(); }
   if (!unlocked) return;
   if (modalRoot.innerHTML) return; // 正在编辑时不打断
   const keys = Object.keys(changes);
