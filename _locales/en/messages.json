@@ -3,7 +3,7 @@
     "message": "LocalBlock – Offline Website Blocker"
   },
   "extDescription": {
-    "message": "Website blocker that runs fully on your device: rules, schedules, daily limits, focus timer, stats. No servers, no account."
+    "message": "Website blocker that runs fully on your device: rules, schedules, daily limits, focus timer, stats. No account, no data uploaded."
   },
   "actionTitle": {
     "message": "LocalBlock"

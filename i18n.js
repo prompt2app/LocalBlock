@@ -9,8 +9,8 @@ const HTML_LANG = { zh: 'zh-CN', en: 'en', ja: 'ja' };
 const M = {
   zh: {
     'app.local': '本地运行',
-    'app.localOffline': '● 本地运行 · 不联网',
-    'app.footer': 'LocalBlock · 完全本地运行，不联网',
+    'app.localOffline': '● 本地运行 · 不上传数据',
+    'app.footer': 'LocalBlock · 完全本地运行，只在检查新版本时访问官网，不上传任何数据',
     'side.foot': '所有数据只保存在本机浏览器里，不需要账号，不连接任何服务器。',
     'lang.label': '语言',
     'lang.auto': '跟随浏览器',
@@ -179,8 +179,8 @@ const M = {
 
   en: {
     'app.local': 'Runs locally',
-    'app.localOffline': '● Runs locally · Offline',
-    'app.footer': 'LocalBlock · Runs entirely on your device, offline',
+    'app.localOffline': '● Runs locally · No data uploaded',
+    'app.footer': 'LocalBlock · Runs entirely on your device. Only visits prompt2app.dev to check for new versions; never uploads any data',
     'side.foot': 'All data stays in this browser on your device. No account, no servers.',
     'lang.label': 'Language',
     'lang.auto': 'Follow browser',
@@ -349,8 +349,8 @@ const M = {
 
   ja: {
     'app.local': 'ローカルで動作',
-    'app.localOffline': '● ローカル · 通信なし',
-    'app.footer': 'LocalBlock · 完全にローカルで動作し、通信しません',
+    'app.localOffline': '● ローカル · データ送信なし',
+    'app.footer': 'LocalBlock · 完全にローカルで動作。新しいバージョンの確認時のみ公式サイトにアクセスし、データは一切送信しません',
     'side.foot': 'データはすべてこのブラウザ内にだけ保存されます。アカウント不要、サーバーには一切接続しません。',
     'lang.label': '言語',
     'lang.auto': 'ブラウザに合わせる',

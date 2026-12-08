@@ -9,7 +9,7 @@
 
 **Keywords**: Chrome website blocker, block websites, site blocker, BlockSite alternative, focus mode, Pomodoro timer, screen time limit, parental control, digital wellbeing, offline, privacy
 
-A Chrome website blocker that runs **entirely locally**. No account, no connection to any server, no data uploaded. Install it and it works, even when you're offline.
+A Chrome website blocker that runs **entirely locally**. No account and no data uploaded; it only visits prompt2app.dev to check for new versions. Install it and it works, even when you're offline.
 
 > **Why this exists**: BlockSite contacts its servers every time, which slows down some websites, and its settings page may not load on a poor connection. Password protection and custom block pages are also paid features. So this extension was built to be fully local: blocking is done directly by the browser engine without passing through any server, web pages don't slow down, and all features are free.
 
