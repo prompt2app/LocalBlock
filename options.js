@@ -6,6 +6,7 @@ import {
 import { t, list, lang, setLang, detectLang, applyDom, LANGS, LANG_NAMES, ruleDisplayName } from './i18n.js';
 import { UPDATE_KEYS } from './update.js';
 import { mountUpdateNotice } from './update-ui.js';
+import P2AFeedback from './p2a-feedback.js';
 
 const view = document.getElementById('view');
 const modalRoot = document.getElementById('modalRoot');
@@ -395,6 +396,11 @@ setLang(detectLang(state.settings.language));
 applyDom();
 setupLang();
 const renderUpdate = mountUpdateNotice(document.getElementById('updateNotice'));
+// 反馈问题：只在点击提交时才发送内容到 prompt2app.cn；popup 里点「反馈问题」会带 #feedback 打开这里
+const openFeedback = () => P2AFeedback.open({ app: 'localblock', version: chrome.runtime.getManifest().version, lang: lang(), theme: 'light' });
+document.getElementById('ver').textContent = `v${chrome.runtime.getManifest().version}`;
+document.getElementById('feedbackBtn').onclick = openFeedback;
+if (location.hash === '#feedback') openFeedback();
 chrome.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
   // 新版本提醒的存储变化由提示条自己处理，不用重绘页面

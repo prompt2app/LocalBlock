@@ -16,6 +16,7 @@
     .row { display: flex; gap: 8px; }
     .row input { width: 70px; }
     .w100 { width: 100%; }
+    .btns .btn { flex: 1; }
     .muted { font-size: 12px; color: #6b7180; }
   </style>
 </head>
@@ -29,7 +30,10 @@
       <button class="btn primary w100" id="blockBtn" data-i18n="popup.block">拦截此网站</button>
     </div>
     <div class="box" id="focusBox"></div>
-    <button class="btn w100" id="openOptions" data-i18n="popup.openOptions">打开设置</button>
+    <div class="row btns">
+      <button class="btn" id="openOptions" data-i18n="popup.openOptions">打开设置</button>
+      <button class="btn" id="feedbackBtn" data-i18n="feedback.button">反馈问题</button>
+    </div>
   </div>
   <script type="module" src="popup.js"></script>
 </body>

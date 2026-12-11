@@ -73,6 +73,8 @@ async function renderFocus() {
 }
 
 document.getElementById('openOptions').onclick = () => chrome.runtime.openOptionsPage();
+// 弹窗太小，反馈弹窗放到设置页里打开（options.html#feedback 会自动弹出）
+document.getElementById('feedbackBtn').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('options.html#feedback') });
 renderSite();
 renderFocus();
 mountUpdateNotice(document.getElementById('updateNotice'));
