@@ -30,6 +30,8 @@ button { font-family: inherit; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; padding: 0 8px 20px; }
 .brand img { width: 32px; height: 32px; }
 .brand small { display: block; font-size: 11px; font-weight: 500; color: var(--green); }
+.zh-name { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 2px; }
+.zh-name:empty { display: none; }
 .nav a { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; color: var(--text); text-decoration: none; font-size: 15px; margin-bottom: 2px; }
 .nav a:hover { background: #f3f4f8; }
 .nav a.on { background: #eceef4; font-weight: 600; }

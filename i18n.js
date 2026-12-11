@@ -9,6 +9,7 @@ const HTML_LANG = { zh: 'zh-CN', en: 'en', ja: 'ja' };
 const M = {
   zh: {
     'app.local': '本地运行',
+    'app.zhName': '本地拦截',
     'app.localOffline': '● 本地运行 · 不上传数据',
     'app.footer': 'LocalBlock · 完全本地运行，只在检查新版本时访问官网，不上传任何数据；点「反馈问题」提交时才发送你填写的内容到 prompt2app.cn',
     'side.foot': '所有数据只保存在本机浏览器里，不需要账号；只在检查新版本时访问官网，不上传任何数据。只有点「反馈问题」并提交时，才会把你填写的内容发送到 prompt2app.cn。',
@@ -22,7 +23,7 @@ const M = {
     'nav.password': '密码保护',
     'nav.blockpage': '自定义拦截页面',
     'nav.backup': '备份与恢复',
-    'options.title': 'LocalBlock 设置',
+    'options.title': 'LocalBlock 本地拦截',
     'update.title': '新版本 {v} 可用',
     'update.download': '下载新版',
     'update.changelog': '更新内容',
@@ -156,7 +157,7 @@ const M = {
     'popup.timer': '专注计时器',
     'popup.openOptions': '打开设置',
 
-    'blocked.pageTitle': '已拦截 - LocalBlock',
+    'blocked.pageTitle': '已拦截 - LocalBlock 本地拦截',
     'blocked.defaultTitle': '这个网站已被拦截',
     'blocked.defaultMsg': '先把手头的事做完，再回来也不迟。',
     'blocked.thisSite': '该网站',
@@ -180,6 +181,7 @@ const M = {
 
   en: {
     'app.local': 'Runs locally',
+    'app.zhName': '',
     'app.localOffline': '● Runs locally · No data uploaded',
     'app.footer': 'LocalBlock · Runs entirely on your device. Only visits prompt2app.dev to check for new versions and uploads no data; only "Send feedback" sends what you type to prompt2app.cn',
     'side.foot': 'All data stays in this browser on your device. No account; it only visits the official site to check for new versions and uploads no data. Only when you submit "Send feedback" is what you typed sent to prompt2app.cn.',
@@ -351,6 +353,7 @@ const M = {
 
   ja: {
     'app.local': 'ローカルで動作',
+    'app.zhName': '',
     'app.localOffline': '● ローカル · データ送信なし',
     'app.footer': 'LocalBlock · 完全にローカルで動作。新しいバージョンの確認時のみ公式サイトにアクセスし、データは送信しません。「フィードバック」を送信した時だけ、入力内容を prompt2app.cn に送ります',
     'side.foot': 'データはすべてこのブラウザ内にだけ保存されます。アカウント不要。新しいバージョンの確認時のみ公式サイトにアクセスし、データは送信しません。「フィードバック」を送信した時だけ、入力した内容を prompt2app.cn に送ります。',
